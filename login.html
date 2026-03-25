@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>بصيرة — تسجيل الدخول</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--teal:#1B5E52;--teal-dark:#0D3D34;--teal-light:#3DA68C;--teal-pale:#EAF4F1;--border:#D4EDE7;--text-dark:#0F1F1C;--text-muted:#6B8880;}
+body{font-family:'Cairo',sans-serif;min-height:100vh;background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal) 100%);display:flex;align-items:center;justify-content:center;padding:24px;}
+.card{background:white;border-radius:24px;padding:40px;width:100%;max-width:440px;box-shadow:0 40px 80px rgba(0,0,0,0.3);animation:fadeUp 0.6s ease both;}
+.logo{text-align:center;margin-bottom:32px;}
+.logo a{font-family:'Tajawal',sans-serif;font-size:32px;font-weight:900;color:var(--teal-dark);text-decoration:none;}
+.logo a span{color:var(--teal-light);}
+.logo p{color:var(--text-muted);font-size:14px;margin-top:6px;}
+.tabs{display:flex;background:var(--teal-pale);border-radius:12px;padding:4px;margin-bottom:28px;}
+.tab{flex:1;padding:10px;text-align:center;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--text-muted);transition:all 0.2s;font-family:'Cairo',sans-serif;}
+.tab.active{background:white;color:var(--teal);box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+.form-group{margin-bottom:18px;}
+label{display:block;font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:8px;}
+input{width:100%;padding:13px 16px;background:#F7FAFA;border:1.5px solid var(--border);border-radius:12px;font-family:'Cairo',sans-serif;font-size:14px;color:var(--text-dark);outline:none;direction:rtl;transition:all 0.2s;}
+input:focus{border-color:var(--teal-light);background:white;box-shadow:0 0 0 3px rgba(61,166,140,0.1);}
+.submit-btn{width:100%;padding:15px;background:var(--teal);color:white;border:none;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:17px;font-weight:800;cursor:pointer;transition:all 0.25s;margin-top:8px;}
+.submit-btn:hover{background:var(--teal-dark);transform:translateY(-1px);}
+.submit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+.msg{padding:12px 16px;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:16px;display:none;}
+.msg.error{background:#FEF2F2;color:#E53E3E;border:1px solid #FECACA;display:block;}
+.msg.success{background:#F0FFF4;color:#38A169;border:1px solid #C6F6D5;display:block;}
+.back{display:block;text-align:center;margin-top:20px;color:var(--text-muted);font-size:13px;text-decoration:none;}
+.back:hover{color:var(--teal);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <a href="index.html">بصيرة<span>.</span></a>
+    <p>استشارات أكاديمية ومهنية متخصصة</p>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('login')">تسجيل الدخول</button>
+    <button class="tab" onclick="switchTab('register')">حساب جديد</button>
+  </div>
+  <div id="msgBox" class="msg"></div>
+
+  <form id="loginForm" onsubmit="handleLogin(event)">
+    <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="loginEmail" placeholder="example@email.com" required/></div>
+    <div class="form-group"><label>كلمة المرور</label><input type="password" id="loginPass" placeholder="••••••••" required/></div>
+    <button type="submit" class="submit-btn" id="loginBtn">دخول ←</button>
+  </form>
+
+  <form id="registerForm" style="display:none" onsubmit="handleRegister(event)">
+    <div class="form-group"><label>الاسم الكامل</label><input type="text" id="regName" placeholder="محمد عبدالله" required/></div>
+    <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="regEmail" placeholder="example@email.com" required/></div>
+    <div class="form-group"><label>كلمة المرور</label><input type="password" id="regPass" placeholder="٦ أحرف على الأقل" minlength="6" required/></div>
+    <button type="submit" class="submit-btn" id="registerBtn">إنشاء الحساب ✦</button>
+  </form>
+
+  <a href="index.html" class="back">← العودة للرئيسية</a>
+</div>
+<script>
+const SUPABASE_URL = 'https://lucnhrevhyguzfevldxo.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1Y25ocmV2aHlndXpmZXZsZHhvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzMDgyMDAsImV4cCI6MjA4OTg4NDIwMH0.1bVPSX0HZm3KMaZJL9KhlJ7Blhmukpyuw8bJwB_2ZaA';
+const ADMIN_EMAIL = 'dr.naser22@gmail.com';
+const { createClient } = supabase;
+const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+function switchTab(t) {
+  document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',(t==='login'&&i===0)||(t==='register'&&i===1)));
+  document.getElementById('loginForm').style.display=t==='login'?'block':'none';
+  document.getElementById('registerForm').style.display=t==='register'?'block':'none';
+  document.getElementById('msgBox').className='msg';
+}
+function showMsg(txt,type){const b=document.getElementById('msgBox');b.textContent=txt;b.className='msg '+type;}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const btn=document.getElementById('loginBtn');
+  btn.disabled=true;btn.textContent='جاري الدخول...';
+  const {data,error}=await db.auth.signInWithPassword({email:document.getElementById('loginEmail').value,password:document.getElementById('loginPass').value});
+  if(error){showMsg('خطأ في البريد أو كلمة المرور','error');btn.disabled=false;btn.textContent='دخول ←';}
+  else{showMsg('تم الدخول بنجاح!','success');setTimeout(()=>{window.location.href=data.user.email===ADMIN_EMAIL?'admin.html':'dashboard.html';},700);}
+}
+async function handleRegister(e) {
+  e.preventDefault();
+  const btn=document.getElementById('registerBtn');
+  btn.disabled=true;btn.textContent='جاري الإنشاء...';
+  const {error}=await db.auth.signUp({email:document.getElementById('regEmail').value,password:document.getElementById('regPass').value,options:{data:{full_name:document.getElementById('regName').value}}});
+  if(error){showMsg('حدث خطأ: '+error.message,'error');btn.disabled=false;btn.textContent='إنشاء الحساب ✦';}
+  else{showMsg('✅ تم إنشاء حسابك! تحقق من بريدك لتأكيد التسجيل.','success');btn.disabled=false;btn.textContent='إنشاء الحساب ✦';}
+}
+db.auth.getSession().then(({data})=>{if(data.session){window.location.href=data.session.user.email===ADMIN_EMAIL?'admin.html':'dashboard.html';}});
+</script>
+</body>
+</html>

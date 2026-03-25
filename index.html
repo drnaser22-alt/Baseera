@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>بصيرة — استشارات أكاديمية ومهنية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --teal:#1B5E52;--teal-dark:#0D3D34;--teal-mid:#2A7A6A;--teal-light:#3DA68C;
+  --teal-pale:#EAF4F1;--border:#D4EDE7;
+  --text-dark:#0F1F1C;--text-muted:#6B8880;
+  --white:#FFFFFF;--off-white:#F7FAFA;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--white);color:var(--text-dark);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:900;color:var(--teal-dark);text-decoration:none;}
+.nav-logo span{color:var(--teal-light);}
+.nav-links{display:flex;gap:8px;align-items:center;}
+.nav-links a{padding:8px 16px;border-radius:100px;font-size:14px;font-weight:600;color:var(--text-muted);text-decoration:none;transition:all 0.2s;}
+.nav-links a:hover{background:var(--teal-pale);color:var(--teal);}
+.nav-btn{background:var(--teal)!important;color:white!important;padding:9px 22px!important;}
+.nav-btn:hover{background:var(--teal-dark)!important;color:white!important;}
+.hero{min-height:100vh;padding-top:64px;background:linear-gradient(155deg,var(--teal-dark) 0%,var(--teal) 55%,var(--teal-mid) 100%);display:flex;align-items:center;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:100px;background:var(--white);clip-path:ellipse(55% 100% at 50% 100%);}
+.hero-inner{max-width:860px;margin:0 auto;padding:80px 32px;text-align:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:100px;padding:7px 20px;color:white;font-size:13px;font-weight:600;margin-bottom:36px;animation:fadeDown 0.6s ease both;}
+.hero-badge .dot{width:7px;height:7px;background:#4FFFCE;border-radius:50%;animation:pulse 2s infinite;}
+.hero-h1{font-family:'Tajawal',sans-serif;font-size:clamp(2.8rem,7vw,5rem);font-weight:900;line-height:1.15;color:white;margin-bottom:24px;animation:fadeDown 0.7s ease 0.1s both;}
+.hero-h1 em{font-style:normal;border-bottom:4px solid rgba(79,255,206,0.6);}
+.hero-sub{color:rgba(255,255,255,0.78);font-size:17px;line-height:1.9;max-width:520px;margin:0 auto 44px;animation:fadeDown 0.7s ease 0.2s both;}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeDown 0.7s ease 0.3s both;}
+.btn-white{background:white;color:var(--teal-dark);padding:15px 36px;border-radius:100px;font-family:'Cairo',sans-serif;font-size:16px;font-weight:700;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;box-shadow:0 8px 30px rgba(0,0,0,0.15);}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,0.2);}
+.btn-ghost{background:rgba(255,255,255,0.1);color:white;padding:15px 36px;border-radius:100px;font-family:'Cairo',sans-serif;font-size:16px;font-weight:600;border:1.5px solid rgba(255,255,255,0.3);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.25s;}
+.btn-ghost:hover{background:rgba(255,255,255,0.18);}
+.hero-stats{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;margin-top:56px;animation:fadeDown 0.7s ease 0.4s both;}
+.stat .num{font-family:'Tajawal',sans-serif;font-size:2.2rem;font-weight:900;color:white;}
+.stat .lbl{font-size:13px;color:rgba(255,255,255,0.58);margin-top:2px;}
+.section{padding:88px 32px;}
+.section-inner{max-width:900px;margin:0 auto;}
+.tag{font-size:12px;letter-spacing:0.15em;color:var(--teal-light);font-weight:700;text-transform:uppercase;margin-bottom:12px;}
+.sec-h{font-family:'Tajawal',sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;color:var(--text-dark);line-height:1.25;margin-bottom:14px;}
+.sec-p{color:var(--text-muted);font-size:16px;line-height:1.85;max-width:520px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:48px;}
+.card{background:var(--white);border:1.5px solid var(--border);border-radius:20px;padding:28px;transition:all 0.25s;position:relative;overflow:hidden;}
+.card:hover{border-color:var(--teal-light);box-shadow:0 12px 40px rgba(27,94,82,0.1);transform:translateY(-3px);}
+.card-icon{width:52px;height:52px;background:var(--teal);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;}
+.card-title{font-family:'Tajawal',sans-serif;font-size:19px;font-weight:800;color:var(--text-dark);margin-bottom:8px;}
+.card-desc{color:var(--text-muted);font-size:13px;line-height:1.8;}
+.card-link{display:inline-flex;align-items:center;gap:6px;color:var(--teal);font-size:13px;font-weight:700;text-decoration:none;margin-top:16px;transition:gap 0.2s;}
+.card-link:hover{gap:10px;}
+.how-bg{background:var(--off-white);}
+.steps{display:flex;flex-direction:column;margin-top:48px;position:relative;}
+.steps::before{content:'';position:absolute;right:27px;top:28px;bottom:28px;width:2px;background:linear-gradient(to bottom,var(--teal-light),var(--border));}
+.step{display:flex;gap:20px;align-items:flex-start;padding-bottom:36px;}
+.step:last-child{padding-bottom:0;}
+.step-n{width:56px;height:56px;flex-shrink:0;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Tajawal',sans-serif;font-size:20px;font-weight:900;color:white;border:3px solid var(--off-white);position:relative;z-index:1;}
+.step-body{padding-top:12px;}
+.step-t{font-family:'Tajawal',sans-serif;font-size:17px;font-weight:800;color:var(--text-dark);margin-bottom:5px;}
+.step-p{color:var(--text-muted);font-size:14px;line-height:1.8;}
+.cta-sec{background:linear-gradient(135deg,var(--teal-dark),var(--teal));padding:88px 32px;text-align:center;}
+.cta-sec h2{font-family:'Tajawal',sans-serif;font-size:clamp(1.9rem,4vw,2.6rem);font-weight:900;color:white;margin-bottom:14px;}
+.cta-sec p{color:rgba(255,255,255,0.7);font-size:16px;margin-bottom:36px;}
+footer{background:var(--teal-dark);padding:28px 32px;text-align:center;color:rgba(255,255,255,0.4);font-size:13px;}
+footer a{color:rgba(255,255,255,0.55);text-decoration:none;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+@media(max-width:640px){nav{padding:0 20px;}.nav-links a:not(.nav-btn){display:none;}.section{padding:64px 20px;}.hero-inner{padding:60px 20px;}.hero-stats{gap:28px;}.steps::before{right:24px;}.cta-sec{padding:64px 20px;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">بصيرة<span>.</span></a>
+  <div class="nav-links">
+    <a href="#services">الخدمات</a>
+    <a href="#how">كيف يعمل</a>
+    <a href="login.html">دخول</a>
+    <a href="login.html" class="nav-btn">ابدأ الآن</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span>متاح الآن لاستقبال الاستشارات</div>
+    <h1 class="hero-h1">تحتاج استشارة<br><em>أكاديمية أو مهنية؟</em></h1>
+    <p class="hero-sub">أنشئ حسابك، أرسل استشارتك، وتابع الرد مباشرة داخل الموقع. بسرية تامة واحترافية عالية.</p>
+    <div class="hero-cta">
+      <a href="login.html" class="btn-white">🚀 ابدأ استشارتك</a>
+      <a href="#how" class="btn-ghost">كيف يعمل ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">٥٠٠+</div><div class="lbl">استشارة مقدّمة</div></div>
+      <div class="stat"><div class="num">٩٨٪</div><div class="lbl">رضا المستفيدين</div></div>
+      <div class="stat"><div class="num">٤٨س</div><div class="lbl">متوسط وقت الرد</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-inner">
+    <div class="tag">مجالات الاستشارة</div>
+    <h2 class="sec-h">احصل على المشورة<br>التي تحتاج إليها</h2>
+    <p class="sec-p">استشارات متخصصة في عدة مجالات أكاديمية ومهنية بأسلوب شخصي واحترافي.</p>
+    <div class="grid">
+      <div class="card"><div class="card-icon">📚</div><div class="card-title">أكاديمية وبحثية</div><div class="card-desc">دعم في منهجية البحث، مراجعة الأطروحات، النشر الأكاديمي، والتوجيه في المسار الجامعي.</div><a href="login.html" class="card-link">ابدأ الآن ←</a></div>
+      <div class="card"><div class="card-icon">🏛️</div><div class="card-title">إدارة عامة وسياسات</div><div class="card-desc">استشارات في الإدارة العامة الحديثة، السياسات الحكومية، والتحول المؤسسي.</div><a href="login.html" class="card-link">ابدأ الآن ←</a></div>
+      <div class="card"><div class="card-icon">🤖</div><div class="card-title">تحول رقمي وذكاء اصطناعي</div><div class="card-desc">استشارات في تبني تقنيات الذكاء الاصطناعي في القطاع العام واستراتيجيات التحول الرقمي.</div><a href="login.html" class="card-link">ابدأ الآن ←</a></div>
+      <div class="card"><div class="card-icon">🌟</div><div class="card-title">تطوير ذاتي وقيادة</div><div class="card-desc">توجيه في بناء المسار المهني، تطوير مهارات القيادة، والتخطيط الاستراتيجي.</div><a href="login.html" class="card-link">ابدأ الآن ←</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section how-bg" id="how">
+  <div class="section-inner">
+    <div class="tag">كيف يعمل</div>
+    <h2 class="sec-h">أربع خطوات بسيطة</h2>
+    <p class="sec-p">كل شيء داخل الموقع — لا إيميل ولا واتساب.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">١</div><div class="step-body"><div class="step-t">أنشئ حسابك</div><div class="step-p">سجّل بإيميلك وكلمة مرور في ثوانٍ معدودة.</div></div></div>
+      <div class="step"><div class="step-n">٢</div><div class="step-body"><div class="step-t">أرسل استشارتك</div><div class="step-p">اختر التصنيف واشرح حالتك بحرية — كل شيء سري ومحمي.</div></div></div>
+      <div class="step"><div class="step-n">٣</div><div class="step-body"><div class="step-t">تابع حالة طلبك</div><div class="step-p">تابع حالة استشارتك لحظة بلحظة من لوحة التحكم.</div></div></div>
+      <div class="step"><div class="step-n">٤</div><div class="step-body"><div class="step-t">استلم ردّك داخل الموقع</div><div class="step-p">يصلك الرد مباشرة في حسابك بدون أي وسيلة خارجية.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div style="max-width:580px;margin:0 auto;">
+    <h2>جاهز لتقديم استشارتك؟</h2>
+    <p>انضم وابدأ استشارتك الأولى الآن — مجاناً وبسرية تامة.</p>
+    <a href="login.html" class="btn-white" style="display:inline-flex;">✦ ابدأ الآن مجاناً</a>
+  </div>
+</section>
+
+<footer><p>بصيرة للاستشارات &copy; ٢٠٢٥ &nbsp;·&nbsp; <a href="login.html">تسجيل الدخول</a></p></footer>
+</body>
+</html>
